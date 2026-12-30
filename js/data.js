@@ -5,10 +5,10 @@ const siteData = {
   },
   anniversaryDate: "2023-01-01T00:00:00",
   milestones: [
-    { date: "JAN 01, 2023", title: "The first hello", text: "One little conversation turned into the beginning of everything." },
-    { date: "FEB 03, 2023", title: "Our first proper date", text: "Cold evening, warm drinks, and neither of us wanting to say goodnight." },
-    { date: "APR 20, 2024", title: "A place that felt like ours", text: "We found our favorite corner of the world, one slow afternoon at a time." },
-    { date: "JAN 01, 2027", title: "Four years of us", text: "Four years of choosing each other. Still the easiest yes." }
+    { title: "The first hello", text: "One little conversation turned into the beginning of everything." },
+    { title: "Our first proper date", text: "Cold evening, warm drinks, and neither of us wanting to say goodnight." },
+    { title: "A place that felt like ours", text: "We found our favorite corner of the world, one slow afternoon at a time." },
+    { title: "Four years of us", text: "Four years of choosing each other. Still the easiest yes." }
   ],
   // Keep each photo's category and caption paired with its image in css/img/.
   photos: [

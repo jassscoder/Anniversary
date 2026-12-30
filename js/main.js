@@ -1,5 +1,5 @@
-import siteData from "./data.js";
-import { startParticles } from "./particles.js";
+import siteData from "./data.js?v=20261230";
+import { startParticles } from "./particles.js?v=20261230";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -22,14 +22,11 @@ function renderTimeline() {
   siteData.milestones.forEach((item) => {
     const card = document.createElement("article");
     card.className = "timeline-card reveal";
-    const date = document.createElement("p");
-    date.className = "timeline-card__date";
-    date.textContent = item.date;
     const title = document.createElement("h3");
     title.textContent = item.title;
     const text = document.createElement("p");
     text.textContent = item.text;
-    card.append(date, title, text);
+    card.append(title, text);
     timeline.append(card);
   });
 }
