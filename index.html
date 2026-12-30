@@ -1,0 +1,327 @@
+<!--
+  SETUP
+  1. Your photos live in ./css/img/. Their paths and labels are listed in ./js/data.js.
+     To replace one, keep the matching photo entry in sync with its filename.
+  2. Edit ./js/data.js to personalize names, anniversary date, memories, and coupons.
+  3. For the full site, preview with `python -m http.server 8000` from this folder,
+     then open http://localhost:8000. Chrome blocks ES-module imports from file:// URLs.
+     The intro and sound switch work if you open index.html directly; the full site needs HTTP.
+  4. Push these files to the repository's main branch. In GitHub, open
+     Settings -> Pages, choose Deploy from a branch, then main / (root).
+  No build step, backend, or database is required.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#170d1b">
+    <meta name="description" content="A little winter-night love story, made for two.">
+    <title>Our January — a little love story</title>
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <script defer src="./js/gate.js"></script>
+    <script defer src="./js/audio.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+    <div class="heart-layer" id="heart-layer" aria-hidden="true"></div>
+
+    <div class="curtain" id="curtain" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="curtain__stars" aria-hidden="true"></div>
+      <div class="curtain__balloons" aria-hidden="true">
+        <span class="curtain__balloon curtain__balloon--one"></span>
+        <span class="curtain__balloon curtain__balloon--two"></span>
+        <span class="curtain__balloon curtain__balloon--three"></span>
+        <span class="curtain__balloon curtain__balloon--four"></span>
+        <span class="curtain__balloon curtain__balloon--five"></span>
+      </div>
+      <div class="curtain__hearts" aria-hidden="true">
+        <span class="curtain__ambient-heart curtain__ambient-heart--one">♡</span>
+        <span class="curtain__ambient-heart curtain__ambient-heart--two">♥</span>
+        <span class="curtain__ambient-heart curtain__ambient-heart--three">♡</span>
+        <span class="curtain__ambient-heart curtain__ambient-heart--four">♥</span>
+      </div>
+      <div class="curtain__content">
+        <span class="curtain__seal curtain__intro-item curtain__intro-item--seal" aria-hidden="true">♥</span>
+        <p class="eyebrow curtain__intro-item curtain__intro-item--eyebrow">celebrating four years together</p>
+        <p class="curtain__date curtain__intro-item curtain__intro-item--date"><span aria-hidden="true">✦</span> JANUARY 01, 2027 <span aria-hidden="true">✦</span></p>
+        <p class="curtain__overline curtain__intro-item curtain__intro-item--overline">to my favorite person, always</p>
+        <h1 class="curtain__intro-item curtain__intro-item--title" id="gate-title"><span class="curtain__happy">Happy</span><span class="curtain__anniversary"><span class="curtain__ordinal">4<sup>th</sup></span> Anniversary</span></h1>
+        <p class="curtain__copy curtain__intro-item curtain__intro-item--copy">Four years of little moments, big laughs, and finding home in you.<br>My favorite part of every year is still <em>you.</em></p>
+        <button class="button button--light curtain__intro-item curtain__intro-item--action" id="open-gate" type="button">
+          Step into our story <span class="button__heart" aria-hidden="true">♥</span>
+        </button>
+        <span class="curtain__hint curtain__intro-item curtain__intro-item--hint"><span aria-hidden="true">✦</span> a love story, still unfolding <span aria-hidden="true">✦</span></span>
+      </div>
+      <div class="heart-transition" aria-hidden="true">
+        <span class="heart-transition__shape">♥</span>
+        <span class="heart-transition__echo heart-transition__echo--one">♥</span>
+        <span class="heart-transition__echo heart-transition__echo--two">♥</span>
+        <span class="heart-transition__echo heart-transition__echo--three">♥</span>
+      </div>
+      <span class="curtain__stamp curtain__intro-item curtain__intro-item--stamp" aria-hidden="true">FOUR YEARS <span>·</span> FOREVER TO GO</span>
+    </div>
+
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="Our January, home">O<span>·</span>J</a>
+      <nav class="topbar__nav" aria-label="Main navigation">
+        <a href="#story">Our story</a>
+        <a href="#reasons">Reasons</a>
+        <a href="#letter">A letter</a>
+      </nav>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on music">
+        <span class="sound-toggle__icon" aria-hidden="true">♫</span>
+        <span class="sound-toggle__track" aria-hidden="true"><span class="sound-toggle__thumb"></span></span>
+        <span class="sound-toggle__label">sound off</span>
+      </button>
+      <audio id="site-audio" src="./css/music/Kenny%20Rogers%20-%20Through%20The%20Years%20(Audio).mp3" preload="auto" loop></audio>
+    </header>
+
+    <main id="home">
+      <section class="hero section-wrap" aria-labelledby="hero-title">
+        <div class="hero__copy reveal">
+          <p class="eyebrow"><span class="eyebrow__line"></span> four years of us · still my favorite hello</p>
+          <h1 id="hero-title">Four years later,<br><em>still my favorite</em><br>hello.</h1>
+          <p class="hero__intro">Every season, every version of us, every ordinary day made golden.<br>I’d find my way back to you, every time.</p>
+          <a class="text-link" href="#story">Follow the little lights <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero__art reveal" role="group" aria-label="Favorite photos of us">
+          <div class="hero__photo-glow" aria-hidden="true"></div>
+          <figure class="hero-memory hero-memory--main">
+            <img src="./css/img/d1c801e6-c492-48a5-987c-eda64014f5a8.jfif" alt="The two of us dressed up together at a celebration" width="1536" height="2048" loading="eager" fetchpriority="high" decoding="async">
+            <figcaption class="hero-memory__label">A day we’ll keep</figcaption>
+          </figure>
+          <figure class="hero-memory hero-memory--left">
+            <img src="./css/img/c1710462-c330-4107-b1f8-b0c01e1ba415.jfif" alt="The two of us laughing together" width="1365" height="2048" loading="eager" decoding="async">
+            <figcaption class="hero-memory__label">My favorite partner</figcaption>
+          </figure>
+          <figure class="hero-memory hero-memory--right">
+            <img src="./css/img/245e4c1f-2d4a-440d-9e45-8c6ff47a57bc.jfif" alt="The two of us dressed up in front of a church" width="1536" height="2048" loading="eager" decoding="async">
+            <figcaption class="hero-memory__label">Dressed up together</figcaption>
+          </figure>
+          <div class="hero__caption"><span>04</span><span>four years, one favorite person</span></div>
+        </div>
+        <div class="hero__side-note" aria-hidden="true">KEEP THIS NIGHT CLOSE</div>
+      </section>
+
+      <section class="counter-section section-wrap reveal" aria-labelledby="counter-title">
+        <div class="counter-heading">
+          <p class="eyebrow">one day, then another</p>
+          <h2 id="counter-title">Four years, and every day <em>ours.</em></h2>
+        </div>
+        <div class="counter" aria-label="Time since our anniversary">
+          <div class="counter__unit"><span id="days">—</span><small>days</small></div>
+          <span class="counter__colon" aria-hidden="true">:</span>
+          <div class="counter__unit"><span id="hours">—</span><small>hours</small></div>
+          <span class="counter__colon" aria-hidden="true">:</span>
+          <div class="counter__unit"><span id="minutes">—</span><small>minutes</small></div>
+          <span class="counter__colon" aria-hidden="true">:</span>
+          <div class="counter__unit"><span id="seconds">—</span><small>seconds</small></div>
+        </div>
+        <p class="counter-note" id="counter-note">Four years of choosing each other, one little moment at a time.</p>
+      </section>
+
+      <section class="story-section section-wrap" id="story" aria-labelledby="story-title">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">little moments, big feelings</p><h2 id="story-title">The <em>story</em> so far.</h2></div>
+          <p class="section-heading__aside">A few dots on the map<br>of our always.</p>
+        </div>
+        <div class="timeline" id="timeline" aria-label="Our relationship timeline"></div>
+      </section>
+
+      <section class="gallery-section section-wrap" aria-labelledby="gallery-title">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">four years, framed with love</p><h2 id="gallery-title">Our favorite <em>frames.</em></h2></div>
+          <p class="section-heading__aside">Little moments, adventures, and celebrations.<br>Tap any memory to see it bigger.</p>
+        </div>
+        <div class="photo-filters" id="photo-filters" role="group" aria-label="Filter photos by category"></div>
+        <div class="polaroid-wall" id="polaroid-wall" aria-label="A wall of our memories"></div>
+      </section>
+
+      <section class="reasons-section section-wrap" id="reasons" aria-labelledby="reasons-title">
+        <div class="reasons-copy reveal">
+          <p class="eyebrow">a list with no last page</p>
+          <h2 id="reasons-title">Reasons why<br><em>it’s you.</em></h2>
+          <p>There are a million. Here are a few to hold in your hands.</p>
+          <div class="deck-controls">
+            <button class="icon-button" id="reason-prev" type="button" aria-label="Previous reason">←</button>
+            <span class="deck-count" id="reason-count" aria-live="polite">01 / 01</span>
+            <button class="icon-button" id="reason-next" type="button" aria-label="Next reason">→</button>
+          </div>
+        </div>
+        <div class="card-deck reveal" id="card-deck" aria-label="Reasons why I love you"></div>
+      </section>
+
+      <section class="letter-section section-wrap" id="letter" aria-labelledby="letter-title">
+        <div class="letter-intro reveal">
+          <p class="eyebrow">ink, paper, and a little courage</p>
+          <h2 id="letter-title">For when I<br>can’t find the <em>words.</em></h2>
+          <p>Some things deserve more than a text. This one’s for you.</p>
+        </div>
+        <div class="envelope-wrap reveal">
+          <button class="envelope" id="envelope-toggle" type="button" aria-expanded="false" aria-controls="love-letter">
+            <span class="envelope__paper">
+              <span class="envelope__paper-title">A note for you</span>
+              <span class="envelope__paper-lines" aria-hidden="true"></span>
+            </span>
+            <span class="envelope__body"></span>
+            <span class="envelope__flap"></span>
+            <span class="envelope__seal" aria-hidden="true">♥</span>
+            <span class="sr-only">Open the letter</span>
+          </button>
+          <p class="envelope-hint" id="envelope-hint">tap the seal to open</p>
+          <article class="love-letter" id="love-letter" hidden>
+            <div class="love-letter__top"><span>JANUARY, ALWAYS</span><span aria-hidden="true">♥</span></div>
+            <div class="love-letter__body" id="letter-body"></div>
+            <p class="love-letter__signoff">All my love, <span id="letter-signoff"></span></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="coupons-section section-wrap" aria-labelledby="coupons-title">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">good for one very good day</p><h2 id="coupons-title">Little plans, <em>on me.</em></h2></div>
+          <button class="text-button" id="reset-coupons" type="button">Reset coupons ↺</button>
+        </div>
+        <div class="coupon-grid" id="coupon-grid"></div>
+        <p class="coupon-note">Redeem whenever you want. No expiry, no fine print (okay, one hug required).</p>
+      </section>
+
+      <section class="date-night-section section-wrap" aria-labelledby="date-night-title">
+        <div class="date-night-heading reveal">
+          <p class="eyebrow">a table for two</p>
+          <h2 id="date-night-title">Our kind of <em>evening.</em></h2>
+          <p>A little candlelight, a favorite story, and all the time in the world.</p>
+        </div>
+        <figure class="restaurant-card reveal">
+          <div class="restaurant-scene">
+            <svg viewBox="0 0 1200 660" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="restaurant-art-title restaurant-art-description">
+              <title id="restaurant-art-title">Clint and Kay sharing a candlelit dinner</title>
+              <desc id="restaurant-art-description">A boy and girl sit across from each other at a fine-dining table, talking beneath a glowing heart.</desc>
+              <defs>
+                <linearGradient id="restaurant-wall" x2="0" y2="1">
+                  <stop stop-color="#392538"/>
+                  <stop offset="1" stop-color="#211622"/>
+                </linearGradient>
+                <linearGradient id="restaurant-window" x2="0" y2="1">
+                  <stop stop-color="#182031"/>
+                  <stop offset="1" stop-color="#493047"/>
+                </linearGradient>
+                <linearGradient id="restaurant-table" x2="0" y2="1">
+                  <stop stop-color="#f0dfd0"/>
+                  <stop offset="1" stop-color="#a77c78"/>
+                </linearGradient>
+                <linearGradient id="restaurant-suit" x2="1" y2="1">
+                  <stop stop-color="#546071"/>
+                  <stop offset="1" stop-color="#272b3a"/>
+                </linearGradient>
+                <linearGradient id="restaurant-dress" x2="1" y2="1">
+                  <stop stop-color="#c77d91"/>
+                  <stop offset="1" stop-color="#714256"/>
+                </linearGradient>
+                <radialGradient id="restaurant-heart-light">
+                  <stop stop-color="#f8a5ba" stop-opacity=".5"/>
+                  <stop offset="1" stop-color="#f8a5ba" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="restaurant-heart-glow" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="9" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <rect width="1200" height="660" fill="url(#restaurant-wall)"/>
+              <path d="M0 505H1200V660H0Z" fill="#211721"/>
+              <path d="M0 540H1200M0 610H1200M150 505V660M420 505V660M690 505V660M960 505V660" fill="none" stroke="#d7a1a0" stroke-opacity=".09" stroke-width="2"/>
+              <path d="M40 42H1160V502H40Z" fill="none" stroke="#e4c29a" stroke-opacity=".12" stroke-width="2"/>
+              <path d="M80 42V502M1120 42V502" fill="none" stroke="#e4c29a" stroke-opacity=".1" stroke-width="2"/>
+
+              <path d="M426 352V206a174 174 0 0 1 348 0v146Z" fill="url(#restaurant-window)" stroke="#d4aa91" stroke-opacity=".54" stroke-width="5"/>
+              <path d="M600 76V352M429 222H771" stroke="#d4aa91" stroke-opacity=".42" stroke-width="4"/>
+              <path d="M444 318h44v34h-44zm57-60h48v94h-48zm64 30h39v64h-39zm54-72h50v106h-50zm65 53h38v53h-38z" fill="#e2bb94" fill-opacity=".12"/>
+              <circle cx="470" cy="142" r="3" fill="#f3d9b4" fill-opacity=".82"/>
+              <circle cx="526" cy="115" r="2" fill="#f3d9b4" fill-opacity=".65"/>
+              <circle cx="700" cy="130" r="3" fill="#f3d9b4" fill-opacity=".8"/>
+              <circle cx="735" cy="175" r="2" fill="#f3d9b4" fill-opacity=".7"/>
+              <path d="M364 116v76m-16-2h32m-25 0-19 42m28-42 19 42" stroke="#d4aa91" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+              <path d="M836 116v76m-16-2h32m-25 0-19 42m28-42 19 42" stroke="#d4aa91" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="364" cy="116" r="28" fill="#f3c58d" fill-opacity=".12"/>
+              <circle cx="836" cy="116" r="28" fill="#f3c58d" fill-opacity=".12"/>
+
+              <path d="M255 444V282q0-36 37-36t37 36v162m579 0V282q0-36 37-36t37 36v162" fill="#352438" stroke="#9e7583" stroke-opacity=".7" stroke-width="5"/>
+              <path d="M275 443V290q0-18 17-18t17 18v153m599 0V290q0-18 17-18t17 18v153" fill="none" stroke="#d9b49c" stroke-opacity=".3" stroke-width="3"/>
+
+              <path d="M308 396q-7-84 30-113 31-23 74-8 43 14 56 70l12 107H332Z" fill="url(#restaurant-suit)"/>
+              <path d="M367 290v40l31 20 29-20v-40" fill="#d79e7d"/>
+              <ellipse cx="397" cy="250" rx="49" ry="57" fill="#d9a17f"/>
+              <path d="M349 248q-5-54 42-65 41-9 58 26l-3 39q-13-7-20-24-20 20-77 24Z" fill="#211b20"/>
+              <path d="M441 246l14 8-14 8" fill="#c9866a"/>
+              <circle cx="427" cy="246" r="3" fill="#37252a"/>
+              <path d="M423 268q10 8 19 0" fill="none" stroke="#945c58" stroke-width="3" stroke-linecap="round"/>
+              <path d="M384 288l13 21 15-21" fill="none" stroke="#e8d4c7" stroke-width="4"/>
+              <path d="M422 327q44 17 70 82l-27 19q-37-37-75-45" fill="url(#restaurant-suit)"/>
+              <path d="M463 413q22 5 35 14l-11 13q-19-4-31-13Z" fill="#d9a17f"/>
+
+              <path d="M707 399q8-84-30-113-31-23-74-8-43 14-56 70l-12 107h148Z" fill="url(#restaurant-dress)"/>
+              <path d="M778 290v40l-31 20-29-20v-40" fill="#e2ad8b"/>
+              <ellipse cx="748" cy="250" rx="49" ry="57" fill="#e5b28e"/>
+              <path d="M798 254q8-65-43-77-51-10-66 37l4 71q15 31 35 41 2-26 15-46 15 13 43 12Z" fill="#32212b"/>
+              <path d="M704 246l-13 8 13 8" fill="#d99779"/>
+              <circle cx="718" cy="246" r="3" fill="#3c2930"/>
+              <path d="M704 271q10 7 19 0" fill="none" stroke="#a8646b" stroke-width="3" stroke-linecap="round"/>
+              <path d="M723 328q-44 16-70 81l27 19q37-37 75-45" fill="url(#restaurant-dress)"/>
+              <path d="M682 413q-22 5-35 14l11 13q19-4 31-13Z" fill="#e5b28e"/>
+
+              <ellipse cx="600" cy="459" rx="367" ry="79" fill="#1a131b" fill-opacity=".55"/>
+              <path d="M239 416q361-95 722 0l-38 39q-323 72-646 0Z" fill="url(#restaurant-table)" stroke="#e7c9b0" stroke-width="3"/>
+              <path d="M277 441q323 69 646 0l-27 111q-296 62-592 0Z" fill="#b7837e"/>
+              <path d="M304 455q296 59 592 0" fill="none" stroke="#f4dccc" stroke-opacity=".56" stroke-width="3"/>
+              <path d="M477 545h246l33 54H444Z" fill="#533640"/>
+              <path d="M460 599h280" stroke="#c89a85" stroke-width="8" stroke-linecap="round"/>
+
+              <path d="M368 387v34m-20-34h40l-6 34h-28Z" fill="none" stroke="#f0e2d5" stroke-opacity=".86" stroke-width="3"/>
+              <path d="M833 387v34m-20-34h40l-6 34h-28Z" fill="none" stroke="#f0e2d5" stroke-opacity=".86" stroke-width="3"/>
+              <ellipse cx="399" cy="429" rx="66" ry="9" fill="none" stroke="#8c6670" stroke-width="3"/>
+              <ellipse cx="801" cy="429" rx="66" ry="9" fill="none" stroke="#8c6670" stroke-width="3"/>
+              <path d="M553 411v-48m-13 48h26" stroke="#f1d8bd" stroke-width="4" stroke-linecap="round"/>
+              <path class="restaurant-flame" d="M553 365q-17-20 0-38 16 17 0 38Z" fill="#ffd28c"/>
+              <circle cx="553" cy="357" r="27" fill="#f8c88b" fill-opacity=".12"/>
+              <path d="M522 430q78-18 156 0" fill="none" stroke="#bf8b89" stroke-width="3"/>
+              <path d="M593 424q7-11 14 0-7 11-14 0Z" fill="#a74d6c"/>
+              <path d="M600 411q-3-7-9-3-5 5 9 15 14-10 9-15-6-4-9 3Z" fill="#e18ca6"/>
+
+              <g class="restaurant-heart" transform="translate(600 232)">
+                <circle r="82" fill="url(#restaurant-heart-light)"/>
+                <path d="M0 30C-76-17-59-75-24-72-6-70 0-51 0-51S7-70 25-72C60-75 76-17 0 30Z" fill="#f08eaa" filter="url(#restaurant-heart-glow)"/>
+                <path d="M-39-26q4-18 18-17" fill="none" stroke="#ffdce4" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <path d="M526 235l-15-7m163 8 15-8m-89-84v-15" stroke="#f2c99e" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <figcaption class="restaurant-caption">
+            <div class="restaurant-couple" aria-label="Clint and Kay">
+              <span>Clint</span><span class="restaurant-couple__heart" aria-hidden="true">♥</span><span>Kay</span>
+            </div>
+            <p>one candlelit conversation at a time</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <footer class="footer section-wrap">
+        <a class="wordmark" href="#home" aria-label="Back to top">O<span>·</span>J</a>
+        <p>Made with cold hands & a very warm heart.</p>
+        <span class="footer__year">JANUARY · ALWAYS</span>
+      </footer>
+    </main>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Memory photo">
+      <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close photo">×</button>
+      <img class="lightbox__image" id="lightbox-image" src="./assets/photos/01.webp" alt="">
+      <div class="lightbox__caption" id="lightbox-caption"></div>
+    </dialog>
+
+    <a class="back-top" id="back-top" href="#home" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
+  </body>
+</html>
