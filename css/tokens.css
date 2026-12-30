@@ -1,0 +1,28 @@
+:root {
+  color-scheme: dark;
+  --ink: #e9e5e1;
+  --muted: #a6a6b0;
+  --muted-dark: #777987;
+  --night: #170f1b;
+  --night-soft: #211521;
+  --panel: #2d2030;
+  --panel-light: #3b2a3c;
+  --line: rgba(238, 215, 227, .16);
+  --rose: #d78da6;
+  --rose-bright: #f1b5c5;
+  --gold: #e4c29a;
+  --blue: #c9aac6;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --space-7: 7rem;
+  --content: 1160px;
+  --gutter: clamp(1.25rem, 6vw, 6rem);
+  --ease: cubic-bezier(.2, .75, .25, 1);
+  --break-mobile: 680px;
+}

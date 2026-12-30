@@ -1,0 +1,185 @@
+@keyframes curtain-out {
+  0% { opacity: 1; visibility: visible; transform: scale(1); }
+  100% { opacity: 0; visibility: hidden; transform: scale(1.03); }
+}
+@keyframes float-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes card-enter-next {
+  0% { opacity: 0; filter: blur(7px); transform: translateX(90px) translateY(12px) rotate(11deg) scale(.9); }
+  68% { opacity: 1; filter: blur(0); transform: translateX(-9px) translateY(-2px) rotate(-1.5deg) scale(1.015); }
+  100% { opacity: 1; filter: blur(0); transform: translateX(0) translateY(0) rotate(0) scale(1); }
+}
+@keyframes card-enter-prev {
+  0% { opacity: 0; filter: blur(7px); transform: translateX(-90px) translateY(12px) rotate(-11deg) scale(.9); }
+  68% { opacity: 1; filter: blur(0); transform: translateX(9px) translateY(-2px) rotate(1.5deg) scale(1.015); }
+  100% { opacity: 1; filter: blur(0); transform: translateX(0) translateY(0) rotate(0) scale(1); }
+}
+@keyframes card-leave-next {
+  0% { opacity: 1; filter: blur(0); transform: translateX(0) rotate(0) scale(1); }
+  100% { opacity: 0; filter: blur(3px); transform: translateX(-115%) translateY(8px) rotate(-12deg) scale(.94); }
+}
+@keyframes card-leave-prev {
+  0% { opacity: 1; filter: blur(0); transform: translateX(0) rotate(0) scale(1); }
+  100% { opacity: 0; filter: blur(3px); transform: translateX(115%) translateY(8px) rotate(12deg) scale(.94); }
+}
+@keyframes comet-in {
+  0% { opacity: 0; transform: translate(8px, 10px) rotate(-30deg); }
+  60% { opacity: 1; transform: translate(-2px, -2px) rotate(0); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+@keyframes heart-float {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.5) rotate(0); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--heart-drift)), -96px) scale(1.2) rotate(var(--heart-spin)); }
+}
+@keyframes sky-drift {
+  from { opacity: .48; transform: scale(1.04) translate3d(-.35%, -.25%, 0); }
+  to { opacity: .82; transform: scale(1.08) translate3d(.35%, .25%, 0); }
+}
+@keyframes curtain-aurora {
+  from { transform: translate3d(-3%, -2%, 0) scale(.94) rotate(-2deg); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.08) rotate(2deg); }
+}
+@keyframes stars-drift {
+  to { background-position: 170px 125px, -120px 160px, 210px -110px; }
+}
+@keyframes stars-twinkle {
+  from { opacity: .28; }
+  to { opacity: .68; }
+}
+@keyframes ambient-heart {
+  0%, 100% { opacity: .32; transform: translate3d(0, 0, 0) rotate(-8deg) scale(.9); }
+  50% { opacity: .8; transform: translate3d(7px, -18px, 0) rotate(7deg) scale(1.1); }
+}
+@keyframes seal-glow {
+  0%, 100% { box-shadow: 0 0 18px rgba(215, 117, 153, .15), inset 0 0 12px rgba(215, 117, 153, .05); }
+  50% { box-shadow: 0 0 34px rgba(215, 117, 153, .36), inset 0 0 18px rgba(215, 117, 153, .14); }
+}
+@keyframes title-reveal {
+  from { opacity: 0; filter: blur(8px); transform: translateY(24px) scale(.97); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+}
+@keyframes intro-rise {
+  from { opacity: 0; filter: blur(4px); transform: translateY(17px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@keyframes anniversary-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes underline-glow {
+  0%, 100% { opacity: .45; transform: scaleX(.72); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes balloon-rise {
+  0% { opacity: 0; transform: translate3d(0, 20px, 0) rotate(-6deg); }
+  12% { opacity: .9; }
+  55% { opacity: .8; transform: translate3d(24px, -58vh, 0) rotate(6deg); }
+  100% { opacity: 0; transform: translate3d(-18px, -135vh, 0) rotate(-8deg); }
+}
+@keyframes story-arrive {
+  from { opacity: 0; filter: blur(7px); transform: translateY(24px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@keyframes romance-bloom {
+  0%, 100% { opacity: .62; transform: translate3d(-1.5%, 0, 0) scale(.96); }
+  50% { opacity: .95; transform: translate3d(1.5%, 1%, 0) scale(1.04); }
+}
+@keyframes heart-sway {
+  0%, 100% { opacity: .12; transform: translate3d(0, 0, 0) rotate(-5deg); }
+  50% { opacity: .3; transform: translate3d(-8px, -10px, 0) rotate(5deg); }
+}
+@keyframes timeline-glimmer {
+  to { background-position: 200% 0; }
+}
+@keyframes milestone-glow {
+  0%, 100% { box-shadow: 0 0 0 1px var(--rose), 0 0 12px rgba(241,181,197,.35); }
+  50% { box-shadow: 0 0 0 1px var(--rose-bright), 0 0 22px rgba(241,181,197,.72); }
+}
+@keyframes counter-glow {
+  0%, 100% { opacity: .35; transform: scale(.88); }
+  50% { opacity: .8; transform: scale(1.12); }
+}
+@keyframes hero-photo-main {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(2deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(1deg); }
+}
+@keyframes hero-photo-left {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+  50% { transform: translate3d(0, -9px, 0) rotate(-5deg); }
+}
+@keyframes hero-photo-right {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(7deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(9deg); }
+}
+@keyframes dining-heartbeat {
+  0%, 100% { scale: .96; }
+  50% { scale: 1.08; }
+}
+@keyframes candle-flicker {
+  0%, 100% { transform: rotate(-2deg) scale(.96); opacity: .88; }
+  50% { transform: rotate(3deg) scale(1.05); opacity: 1; }
+}
+.sky { transform-origin: center; animation: sky-drift 28s ease-in-out infinite alternate; }
+.counter-section::before, .story-section::before { animation: romance-bloom 16s ease-in-out infinite alternate; }
+.counter-section::after, .story-section::after { animation: heart-sway 8s ease-in-out infinite; }
+.timeline::before { animation: timeline-glimmer 10s linear infinite; }
+.counter__unit::after { animation: counter-glow 5s ease-in-out infinite; }
+.timeline-card::before { animation: milestone-glow 3.2s ease-in-out infinite; }
+.hero__photo-glow { animation: romance-bloom 12s ease-in-out infinite alternate; }
+.hero-memory--main { animation: hero-photo-main 11s ease-in-out infinite; }
+.hero-memory--left { animation: hero-photo-left 9s ease-in-out infinite; }
+.hero-memory--right { animation: hero-photo-right 10s ease-in-out infinite; }
+.restaurant-heart { transform-box: fill-box; transform-origin: center; animation: dining-heartbeat 2.6s ease-in-out infinite; }
+.restaurant-flame { transform-box: fill-box; transform-origin: center bottom; animation: candle-flicker 1.2s ease-in-out infinite; }
+.timeline-card:nth-child(2)::before { animation-delay: .6s; }
+.timeline-card:nth-child(3)::before { animation-delay: 1.2s; }
+.timeline-card:nth-child(4)::before { animation-delay: 1.8s; }
+.curtain.is-opening { animation: curtain-out .9s var(--ease) forwards; pointer-events: none; }
+.curtain.is-opening .curtain__content { animation: float-in .5s ease reverse both; }
+.story-opening .topbar { animation: story-arrive .95s .1s var(--ease) both; }
+.story-opening .hero__copy { animation: story-arrive .9s .2s var(--ease) both; }
+.story-opening .hero__art { animation: story-arrive .9s .36s var(--ease) both; }
+.reason-card.is-entering { animation: card-enter-next .72s cubic-bezier(.2,.8,.2,1) both; }
+.reason-card.is-entering[data-direction="prev"] { animation-name: card-enter-prev; }
+.reason-card.is-leaving[data-direction="next"] { animation: card-leave-next .4s cubic-bezier(.4,0,.7,.2) both; }
+.reason-card.is-leaving[data-direction="prev"] { animation: card-leave-prev .4s cubic-bezier(.4,0,.7,.2) both; }
+.reason-card.is-entering .reason-card__number { animation: float-in .48s .12s both; }
+.reason-card.is-entering h3 { animation: float-in .52s .2s both; }
+.reason-card.is-entering p { animation: float-in .52s .28s both; }
+.back-top.is-visible span { animation: comet-in .5s var(--ease) both; }
+@media (hover: hover) and (pointer: fine) and (min-width: 821px) {
+  .polaroid { transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .polaroid:hover { z-index: 2; transform: translateY(-7px); box-shadow: 0 22px 45px rgba(0,0,0,.32); }
+  .hero__art { transition: transform .5s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .curtain.is-opening, .reason-card.is-entering, .reason-card.is-leaving,
+  .reason-card.is-entering .reason-card__number, .reason-card.is-entering h3, .reason-card.is-entering p,
+  .back-top.is-visible span, .sky,
+  .curtain::before, .curtain__stars, .curtain__ambient-heart, .curtain__balloon, .curtain__seal,
+  .curtain__anniversary::after, .curtain.is-heart-opening .heart-transition__shape,
+  .curtain.is-heart-opening .heart-transition__echo { animation: none; }
+  .curtain__balloon { bottom: 8%; opacity: .58; }
+  .curtain__intro-item, .curtain__happy, .curtain__anniversary { opacity: 1; filter: none; transform: none; animation: none; }
+  .story-opening .topbar, .story-opening .hero__copy, .story-opening .hero__art { animation: none; }
+  .touch-heart { animation: heart-fade .75s linear forwards; }
+  .counter-section::before, .counter-section::after, .story-section::before, .story-section::after,
+  .counter__unit::after, .timeline::before, .timeline-card::before, .hero__photo-glow,
+  .hero-memory--main, .hero-memory--left, .hero-memory--right,
+  .restaurant-heart, .restaurant-flame { animation: none; }
+  .hero__art, .polaroid { transition: none !important; }
+}
+@keyframes heart-fade { from { opacity: 0; } 25% { opacity: 1; } to { opacity: 0; } }
+@keyframes heart-wipe {
+  0% { opacity: 0; transform: scale(.04) rotate(-12deg); }
+  14% { opacity: 1; }
+  100% { opacity: 1; transform: scale(32) rotate(5deg); }
+}
+@keyframes heart-echo {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.1); }
+  24% { opacity: .9; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--heart-x)), calc(-50% + var(--heart-y))) scale(1.2) rotate(18deg); }
+}
